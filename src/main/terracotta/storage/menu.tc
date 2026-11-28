@@ -32,5 +32,25 @@ function storageMenuClick() {
             storageSetBow(player.uuid, target);
             player.setItemInSlot(buildItemFromType(targetId), 2);
         }
+
+        if(event.item.hasTag("type", "helmet")) {
+            storageSetHelmet(player.uuid, target);
+            player.setItemInSlot(buildItemFromType(targetId), 40);
+        }
+
+        if(event.item.hasTag("type", "chestplate")) {
+            storageSetChestplate(player.uuid, target);
+            player.setItemInSlot(buildItemFromType(targetId), 39);
+        }
+
+        if(event.item.hasTag("type", "leggings")) {
+            storageSetLeggings(player.uuid, target);
+            player.setItemInSlot(buildItemFromType(targetId), 38);
+        }
+
+        if(event.item.hasTag("type", "boots")) {
+            storageSetBoots(player.uuid, target);
+            player.setItemInSlot(buildItemFromType(targetId), 37);
+        }
     }
 }

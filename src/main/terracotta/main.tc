@@ -57,6 +57,26 @@ process virtualJoin() {
     if(bow != "") {
         player.setItemInSlot(buildItemFromType(bow), 2);
     }
+
+    line helmet = storageGetHelmet(player.uuid);
+    if(helmet != "") {
+        player.setItemInSlot(buildItemFromType(helmet), 40);
+    }
+
+    line chest = storageGetChestplate(player.uuid);
+    if(chest != "") {
+        player.setItemInSlot(buildItemFromType(chest), 39);
+    }
+
+    line legs = storageGetLeggings(player.uuid);
+    if(legs != "") {
+        player.setItemInSlot(buildItemFromType(legs), 38);
+    }
+
+    line boots = storageGetBoots(player.uuid);
+    if(boots != "") {
+        player.setItemInSlot(buildItemFromType(boots), 37);
+    }
 }
 
 process gameLoop {

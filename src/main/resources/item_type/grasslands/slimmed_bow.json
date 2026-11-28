@@ -3,7 +3,7 @@
   "type": "bow",
   "model": "minecraft:bow",
   "stats": {
-    "max_health": 15,
+    "attack_damage": 15,
     "attack_speed": 20
   }
 }

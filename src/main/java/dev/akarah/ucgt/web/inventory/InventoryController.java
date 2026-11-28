@@ -101,6 +101,110 @@ public class InventoryController {
         );
     }
 
+    @PostMapping("/equipment/helmet/{uuid}")
+    public void putItemInHelmetSlot(
+            @PathVariable UUID uuid,
+            @RequestParam int item
+    ) {
+        jdbcClient.sql("INSERT INTO equipment (player, helmet) VALUES (:uuid, :item) ON DUPLICATE KEY UPDATE helmet = :item")
+                .param("uuid", uuid)
+                .param("item", item)
+                .update();
+    }
+
+    @GetMapping("/equipment/helmet/{uuid}")
+    public InventorySlot getItemInHelmetSlot(
+            @PathVariable UUID uuid
+    ) {
+        return getSingleFromSpecOr404(
+                jdbcClient.sql("""
+                SELECT id, item FROM inventory_slots
+                WHERE player = :uuid
+                AND id IN (SELECT helmet FROM equipment WHERE equipment.player = :uuid)
+                """)
+                        .param("uuid", uuid)
+                        .query()
+        );
+    }
+
+    @PostMapping("/equipment/chestplate/{uuid}")
+    public void putItemInChestSlot(
+            @PathVariable UUID uuid,
+            @RequestParam int item
+    ) {
+        jdbcClient.sql("INSERT INTO equipment (player, chestplate) VALUES (:uuid, :item) ON DUPLICATE KEY UPDATE chestplate = :item")
+                .param("uuid", uuid)
+                .param("item", item)
+                .update();
+    }
+
+    @GetMapping("/equipment/chestplate/{uuid}")
+    public InventorySlot getItemInChestSlot(
+            @PathVariable UUID uuid
+    ) {
+        return getSingleFromSpecOr404(
+                jdbcClient.sql("""
+                SELECT id, item FROM inventory_slots
+                WHERE player = :uuid
+                AND id IN (SELECT chestplate FROM equipment WHERE equipment.player = :uuid)
+                """)
+                        .param("uuid", uuid)
+                        .query()
+        );
+    }
+
+    @PostMapping("/equipment/leggings/{uuid}")
+    public void putItemInLegSlot(
+            @PathVariable UUID uuid,
+            @RequestParam int item
+    ) {
+        jdbcClient.sql("INSERT INTO equipment (player, leggings) VALUES (:uuid, :item) ON DUPLICATE KEY UPDATE leggings = :item")
+                .param("uuid", uuid)
+                .param("item", item)
+                .update();
+    }
+
+    @GetMapping("/equipment/leggings/{uuid}")
+    public InventorySlot getItemInLegSlot(
+            @PathVariable UUID uuid
+    ) {
+        return getSingleFromSpecOr404(
+                jdbcClient.sql("""
+                SELECT id, item FROM inventory_slots
+                WHERE player = :uuid
+                AND id IN (SELECT leggings FROM equipment WHERE equipment.player = :uuid)
+                """)
+                        .param("uuid", uuid)
+                        .query()
+        );
+    }
+
+    @PostMapping("/equipment/boots/{uuid}")
+    public void putItemInBootSlot(
+            @PathVariable UUID uuid,
+            @RequestParam int item
+    ) {
+        jdbcClient.sql("INSERT INTO equipment (player, boots) VALUES (:uuid, :item) ON DUPLICATE KEY UPDATE boots = :item")
+                .param("uuid", uuid)
+                .param("item", item)
+                .update();
+    }
+
+    @GetMapping("/equipment/boots/{uuid}")
+    public InventorySlot getItemInBootSlot(
+            @PathVariable UUID uuid
+    ) {
+        return getSingleFromSpecOr404(
+                jdbcClient.sql("""
+                SELECT id, item FROM inventory_slots
+                WHERE player = :uuid
+                AND id IN (SELECT boots FROM equipment WHERE equipment.player = :uuid)
+                """)
+                        .param("uuid", uuid)
+                        .query()
+        );
+    }
+
     private Inventory getFromSpec(JdbcClient.ResultQuerySpec spec) {
         return new Inventory(
                 spec.listOfRows().stream()

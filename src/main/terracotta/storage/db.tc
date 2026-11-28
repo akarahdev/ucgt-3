@@ -27,6 +27,38 @@ function storageGetBow(uuid: str): str {
     return getSlotItemId(uuid, "bow");
 }
 
+function storageSetHelmet(uuid: str, itemRef: num) {
+    setSlot(uuid, itemRef, "helmet");
+}
+
+function storageGetHelmet(uuid: str): str {
+    return getSlotItemId(uuid, "helmet");
+}
+
+function storageSetChestplate(uuid: str, itemRef: num) {
+    setSlot(uuid, itemRef, "chestplate");
+}
+
+function storageGetChestplate(uuid: str): str {
+    return getSlotItemId(uuid, "chestplate");
+}
+
+function storageSetLeggings(uuid: str, itemRef: num) {
+    setSlot(uuid, itemRef, "leggings");
+}
+
+function storageGetLeggings(uuid: str): str {
+    return getSlotItemId(uuid, "leggings");
+}
+
+function storageSetBoots(uuid: str, itemRef: num) {
+    setSlot(uuid, itemRef, "boots");
+}
+
+function storageGetBoots(uuid: str): str {
+    return getSlotItemId(uuid, "boots");
+}
+
 function setSlot(uuid: str, itemRef: num, slot: str) {
     enqueueRequestAndForget(
         "POST",
