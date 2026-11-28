@@ -17,6 +17,8 @@ function registriesInit() {
 
         line count = enqueueRequestBlocking("GET", "/v1/registry/count/" + registryId, {}) as num;
 
+        global "registry.%var(registryId);keys" = [];
+
         for(line page of range(0, num.ceil(count / pageSize))) {
             allPlayers.teleport(loadLoc);
             allPlayers.givePotionEffect(pot("blindness", 100, 100), particles = "None");
@@ -32,10 +34,9 @@ function registriesInit() {
                 {}
             ) as dict;
 
-            global "registry.%var(registryId).keys" = [];
             for(line key, line data of registryData) {
                 global "registry.%var(registryId).%var(key)" = data;
-                (global "registry.%var(registryId).keys").append(key);
+                global "registry.%var(registryId);keys".append(key);
             }
         }
     }
@@ -45,5 +46,5 @@ function registriesInit() {
 }
 
 function registryGetKeys(id: str): list[str] {
-    return global "registry.%var(id).keys" as list[str];
+    return global "registry.%var(id);keys" as list[str];
 }

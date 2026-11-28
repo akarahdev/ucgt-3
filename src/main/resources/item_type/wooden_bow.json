@@ -3,6 +3,6 @@
   "type": "bow",
   "model": "minecraft:bow",
   "stats": {
-    "attack_damage": 4
+    "attack_damage": 10
   }
 }

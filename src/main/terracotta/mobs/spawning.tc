@@ -1,0 +1,26 @@
+function trySpawnMobs() {
+    line regionKeys = registryGetKeys("region");
+
+    for(line key of regionKeys) {
+        line rt = getRegion(key);
+        for(line mob of rt["mobs"]) {
+            line tag = mob["pos"]["x"] + "," + mob["pos"]["y"] + "," + mob["pos"]["z"];
+            line pos = loc(mob["pos"]["x"], mob["pos"]["y"], mob["pos"]["z"]);
+
+            if(!game.chunkIsLoaded(pos)) {
+                continue;
+            }
+
+            select entitiesByCondition(entity.hasTag("origin", tag));
+            line count = game.selectionSize;
+            select reset();
+
+            if(count == 0) {
+                line ent = spawnMobFromType(mob["type"], pos);
+                select entitiesByUUID(ent);
+                selectedEntity.setTag("origin", tag);
+                select reset();
+            }
+        }
+    }
+}

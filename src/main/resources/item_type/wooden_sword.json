@@ -3,6 +3,6 @@
   "type": "sword",
   "model": "minecraft:wooden_sword",
   "stats": {
-    "attack_damage": 5
+    "attack_damage": 15
   }
 }

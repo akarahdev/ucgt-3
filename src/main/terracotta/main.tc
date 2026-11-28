@@ -18,8 +18,8 @@ gameevent startup {
 
     plotReady = 1;
 
-    start healthCheckTask();
-    start gameLoop();
+    start healthCheckTask(targetMode = "With no targets");
+    start gameLoop(targetMode = "With no targets");
 }
 
 playerevent join {
@@ -64,6 +64,10 @@ process gameLoop {
         select allPlayers();
         start playerLoop(targetMode = "For each in selection");
         select reset();
+
+        if(game.ticksSinceStartup % 20 == 1) {
+            trySpawnMobs();
+        }
 
         wait(1);
     }
