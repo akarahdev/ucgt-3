@@ -18,6 +18,22 @@ function buildItemFromType(id: str): item {
     line itemType = getItemType(id);
 
     line i = item("music_disc_cat");
+    if(itemType["type"] == "helmet") {
+        i = item("iron_helmet");
+        i = i.addAttribute(0, attr = "Armor");
+    }
+    if(itemType["type"] == "chestplate") {
+        i = item("iron_chestplate");
+        i = i.addAttribute(0, attr = "Armor");
+    }
+    if(itemType["type"] == "leggings") {
+        i = item("iron_leggings");
+        i = i.addAttribute(0, attr = "Armor");
+    }
+    if(itemType["type"] == "boots") {
+        i = item("iron_boots");
+        i = i.addAttribute(0, attr = "Armor");
+    }
     i = i.setName(txt.parseExpression("<white>" + itemType["name"]));
     i = i.setTag("id", id);
     i = i.setTag("type", itemType["type"]);

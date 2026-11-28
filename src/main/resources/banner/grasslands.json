@@ -9,7 +9,17 @@
     "yaw": -90
   },
   "weights": {
-    "wooden_sword": 5,
-    "wooden_bow": 5
+    "grasslands/whetted_stone_sword": 15,
+    "grasslands/slimmed_bow": 15,
+
+    "grasslands/chain_helmet": 5,
+    "grasslands/chain_chestplate": 5,
+    "grasslands/chain_leggings": 5,
+    "grasslands/chain_boots": 5,
+
+    "grasslands/helmet_of_rage": 3,
+    "grasslands/heavy_boots": 3,
+    "grasslands/sword_of_agony": 3,
+    "grasslands/obsidian_sword": 2
   }
 }

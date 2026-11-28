@@ -1,0 +1,8 @@
+{
+  "name": "Chain Boots",
+  "type": "boots",
+  "model": "minecraft:chainmail_boots",
+  "stats": {
+    "max_health": 10
+  }
+}

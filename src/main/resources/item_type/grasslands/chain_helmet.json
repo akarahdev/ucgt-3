@@ -1,0 +1,8 @@
+{
+  "name": "Chain Helmet",
+  "type": "helmet",
+  "model": "minecraft:chainmail_helmet",
+  "stats": {
+    "max_health": 10
+  }
+}

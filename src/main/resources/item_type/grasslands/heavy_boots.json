@@ -1,0 +1,9 @@
+{
+  "name": "Heavy Boots",
+  "type": "boots",
+  "model": "minecraft:chainmail_boots",
+  "stats": {
+    "walk_speed": -40,
+    "max_health": 40
+  }
+}

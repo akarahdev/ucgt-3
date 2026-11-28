@@ -1,0 +1,8 @@
+{
+  "name": "Obsidian Sword",
+  "type": "sword",
+  "model": "minecraft:netherite_sword",
+  "stats": {
+    "attack_damage": 30
+  }
+}

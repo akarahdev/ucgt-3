@@ -1,0 +1,8 @@
+{
+  "name": "Chain Leggings",
+  "type": "leggings",
+  "model": "minecraft:chainmail_leggings",
+  "stats": {
+    "max_health": 10
+  }
+}

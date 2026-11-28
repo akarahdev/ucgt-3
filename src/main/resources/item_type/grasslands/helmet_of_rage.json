@@ -1,0 +1,10 @@
+{
+  "name": "Helmet of Rage",
+  "type": "helmet",
+  "model": "minecraft:iron_helmet",
+  "stats": {
+    "max_health": -40,
+    "attack_damage": 15,
+    "attack_speed": 20
+  }
+}

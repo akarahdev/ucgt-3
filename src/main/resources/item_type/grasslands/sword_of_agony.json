@@ -1,0 +1,9 @@
+{
+  "name": "Sword of Agony",
+  "type": "sword",
+  "model": "minecraft:netherite_sword",
+  "stats": {
+    "max_health": -30,
+    "attack_damage": 40
+  }
+}
