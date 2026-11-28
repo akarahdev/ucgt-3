@@ -12,6 +12,11 @@ function place(id: str, position: loc) {
     line blocks: list[str] = [];
     line structure = getStructure(id);
 
+    print(structure["blockData"].len());
+    print(structure["paletteData"].len());
+
+    allPlayers.teleport(position);
+
     for(line paletteBlockData of structure["paletteData"]) {
         line splitted = paletteBlockData.split("|");
         for(line elem of splitted) {

@@ -15,7 +15,19 @@ public record LitematicaStructure(
             BlockPos size,
             List<BlockState> palette,
             Map<BlockPos, Integer> blockStateIndices
-    ) {}
+    ) {
+        public BlockPos minCorner() {
+            return new BlockPos(
+                    minAxis(position.x(), size.x()),
+                    minAxis(position.y(), size.y()),
+                    minAxis(position.z(), size.z())
+            );
+        }
+
+        private static int minAxis(int pos, int size) {
+            return size < 0 ? pos + size + 1 : pos;
+        }
+    }
 
     public static LitematicaStructure of(CompoundTag tag) {
         Collection<Tag<?>> regionTags = tag.getCompoundTag("Regions").values();

@@ -16,7 +16,6 @@ public class StructureController {
     @GetMapping("/v1/structure/{id}")
     public DFStructure get(@PathVariable String id) {
         DFStructure structure = structureManager.getStructure(id);
-        System.out.println(structure);
         return structure;
     }
 }

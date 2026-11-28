@@ -53,12 +53,17 @@ public record DFStructure(
                 );
             }
 
+            BlockPos origin = region.minCorner();
             for(Map.Entry<BlockPos, Integer> blocks : region.blockStateIndices().entrySet()) {
+                // skip air: it bloats the response and would overwrite surrounding blocks
+                if(region.palette().get(blocks.getValue()).name().equals("minecraft:air")) {
+                    continue;
+                }
                 dataStr.add(
                         blocks.getValue()
-                                + "," + (blocks.getKey().x() + region.position().x())
-                                + "," + (blocks.getKey().y() + region.position().y())
-                                + "," + (blocks.getKey().z() + region.position().z())
+                                + "," + (blocks.getKey().x() + origin.x())
+                                + "," + (blocks.getKey().y() + origin.y())
+                                + "," + (blocks.getKey().z() + origin.z())
                 );
             }
 

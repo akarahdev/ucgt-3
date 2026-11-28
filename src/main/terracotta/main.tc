@@ -1,5 +1,5 @@
 gameevent startup {
-    declare global port: num = 30513;
+    declare global port: num = 35959;
     declare global webUrl: str = "http://bigcircl.akarah.net";
     declare global loadLoc: loc = loc(1000, 255, 1000);
     declare global spawnLoc: loc = loc(589.5, 52, 547.5, 0, 135);
