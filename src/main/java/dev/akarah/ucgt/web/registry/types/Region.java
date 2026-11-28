@@ -8,6 +8,7 @@ public record Region(
         String name,
         Vec3 corner1,
         Vec3 corner2,
+        Vec3 spawn,
         List<MobSpawnRule> mobs
 ) {
 }

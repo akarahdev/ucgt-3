@@ -76,6 +76,10 @@ process gameLoop {
 process playerLoop {
     line coins = playerGetCoins(player.uuid);
     player.sendActionBar(txt.parseExpression("<gray>Coins: <green>" + coins));
+
+    if(player.isStandingOnBlock(item("black_concrete")) || player.isNearLocation(loc(515, 53, 536))) {
+        player.openDialog(transportMenu());
+    }
 }
 
 playerevent command {
@@ -175,4 +179,5 @@ playerevent killMob {
 
 playerevent clickDialogButton {
     clickBannerDialog();
+    clickTransportMenu();
 }

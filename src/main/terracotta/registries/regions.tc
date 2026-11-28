@@ -2,18 +2,47 @@ function getRegion(id: str): {
     name: str,
     corner1: loc,
     corner2: loc,
+    spawn: loc,
     mobs: [{ pos: { x: num, y: num, z: num }, type: str }]
 } {
     line base = global "registry.region.%var(id)" as {
         name: str,
         corner1: { x: num, y: num, z: num },
         corner2: { x: num, y: num, z: num },
+        spawn: { x: num, y: num, z: num },
         mobs: [{ pos: { x: num, y: num, z: num }, type: str }]
     };
     return {
         name: base["name"],
         corner1: loc(base["corner1"]["x"], base["corner1"]["y"], base["corner1"]["z"]),
-        corner2: loc(base["corner1"]["x"], base["corner1"]["y"], base["corner1"]["z"]),
+        corner2: loc(base["corner2"]["x"], base["corner2"]["y"], base["corner2"]["z"]),
+        spawn: loc(base["spawn"]["x"], base["spawn"]["y"], base["spawn"]["z"]),
         mobs: base["mobs"]
     };
+}
+
+function transportMenu(): dialog {
+    line d = dialog.create("transport", s"h", type = "Multi Action", canClose = "False");
+
+    d.setColumnCount(1);
+
+    line regionKeys = registryGetKeys("region");
+    for(line key of regionKeys) {
+        line region = getRegion(key);
+        d.addButton(txt.parseExpression("<green>" + region["name"]), "regiontp." + key, 180);
+    }
+
+    return d;
+}
+
+function clickTransportMenu() {
+    if(event.clickedButtonId.startsWith("regiontp.")) {
+        line targetRegionId = event.clickedButtonId.replace("regiontp.", "");
+        line targetRegion = getRegion(targetRegionId);
+        line spawn = targetRegion["spawn"];
+        print(event.clickedButtonId, targetRegionId, spawn);
+        player.teleport(spawn);
+        wait(3);
+        player.closeInventory();
+    }
 }
