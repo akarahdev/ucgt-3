@@ -1,6 +1,8 @@
 gameevent startup {
     declare global port: num = 30513;
     declare global webUrl: str = "http://bigcircl.akarah.net";
+    declare global loadLoc: loc = loc(1000, 255, 1000);
+    declare global spawnLoc: loc = loc(589.5, 52, 547.5, 0, 135);
 
     global plotReady: num = 0;
 
@@ -37,6 +39,8 @@ playerevent join {
 }
 
 process virtualJoin() {
+    player.teleport(spawnLoc);
+
     line playerData = playerGetData(player.uuid);
     playerSetData(player.uuid, player.name.clearFormatting());
     if(var.equals(playerData, 0)) {

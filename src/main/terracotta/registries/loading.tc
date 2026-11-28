@@ -18,7 +18,7 @@ function registriesInit() {
         line count = enqueueRequestBlocking("GET", "/v1/registry/count/" + registryId, {}) as num;
 
         for(line page of range(0, num.ceil(count / pageSize))) {
-            allPlayers.teleport(loc(10, 50, 10));
+            allPlayers.teleport(loadLoc);
             allPlayers.givePotionEffect(pot("blindness", 100, 100), particles = "None");
             line curr = page * pageSize;
             if(curr > count) {
@@ -39,6 +39,6 @@ function registriesInit() {
     }
 
     allPlayers.clearPotionEffects();
-    allPlayers.teleport(loc(500.5, 50, 500.5, 0, 180));
+    allPlayers.teleport(spawnLoc);
 }
 
