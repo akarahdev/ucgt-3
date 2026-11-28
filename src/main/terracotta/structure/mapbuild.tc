@@ -1,0 +1,3 @@
+function mapbuild() {
+    place("lobby", loc(500, 50, 500));
+}

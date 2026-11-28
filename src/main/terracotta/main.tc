@@ -87,6 +87,9 @@ playerevent command {
     if(event.commandArgumentEquals("schemload", 1)) {
         place(event.commandArguments[2], player.location);
     }
+    if(event.commandArgumentEquals("rebuildmap", 1)) {
+        mapbuild();
+    }
 }
 
 playerevent exhaustion {

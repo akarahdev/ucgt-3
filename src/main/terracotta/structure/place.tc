@@ -19,6 +19,7 @@ function place(id: str, position: loc) {
         }
     }
 
+    line idx = 0;
     for(line blockLine of structure["blockData"]) {
         line splitted = blockLine.split("|");
         for(line elem of splitted) {
@@ -41,6 +42,9 @@ function place(id: str, position: loc) {
             );
         }
 
-        wait(1);
+        idx++;
+        if(idx % 2 == 0) {
+            wait(1);
+        }
     }
 }
