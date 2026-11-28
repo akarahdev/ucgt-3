@@ -36,7 +36,7 @@ public class StructureManager {
                 String relative = url.substring(url.lastIndexOf(leadingDir) + leadingDir.length());
 
                 try (InputStream in = r.getInputStream()) {
-                    String id = relative.replace(".nbt", "");
+                    String id = relative.replace(".nbt", "").replace(".litematic", "");
                     File tmp = File.createTempFile("structures", id);
 
                     try(FileOutputStream os = new FileOutputStream(tmp)) {
@@ -56,8 +56,6 @@ public class StructureManager {
                         DFStructure dfStructure = DFStructure.of(vanilla);
                         nbtStructures.put(id, dfStructure);
                     }
-
-
 
                     System.out.println(id);
                 }

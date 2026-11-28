@@ -13,7 +13,7 @@ public class MultiStringContainer {
     }
 
     public void add(String entry) {
-        this.stringBuilders.getLast().append(entry);
+        this.stringBuilders.getLast().append(entry).append(joiner);
         if(this.stringBuilders.getLast().length() > 9000) {
             this.stringBuilders.add(new StringBuilder());
         }

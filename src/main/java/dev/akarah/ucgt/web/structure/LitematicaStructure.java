@@ -40,12 +40,16 @@ public record LitematicaStructure(
 
         Map<BlockPos, Integer> blockStateIndicesMap = new HashMap<>();
         long[] blockStateIndices = tag.getLongArray("BlockStates");
-        // ln(x) / ln(2) = log2(x)
-        int bitsPerEntry = (int) Math.max(2, Math.ceil(Math.log(palette.size()) / Math.log(2)));
-        for(int x = 0; x < size.x(); x++) {
-            for(int y = 0; y < size.x(); y++) {
-                for(int z = 0; z < size.x(); z++) {
-                    int entryIdx = y * (size.x() * size.z()) + z * size.x() + x;
+        // Litematica: bits = max(2, bits needed to represent paletteSize - 1)
+        int bitsPerEntry = Math.max(2, 32 - Integer.numberOfLeadingZeros(Math.max(1, palette.size() - 1)));
+        // Litematica region sizes may be negative (region extends in the negative direction)
+        int sizeX = Math.abs(size.x());
+        int sizeY = Math.abs(size.y());
+        int sizeZ = Math.abs(size.z());
+        for(int y = 0; y < sizeY; y++) {
+            for(int z = 0; z < sizeZ; z++) {
+                for(int x = 0; x < sizeX; x++) {
+                    int entryIdx = y * (sizeX * sizeZ) + z * sizeX + x;
                     int paletteIdx = (int) readBitEntry(blockStateIndices, entryIdx, bitsPerEntry);
                     blockStateIndicesMap.put(new BlockPos(x, y, z), paletteIdx);
                 }

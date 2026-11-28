@@ -1,7 +1,10 @@
 package dev.akarah.ucgt.web.structure;
 
+import dev.akarah.ucgt.web.util.BlockPos;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public record DFStructure(
@@ -41,9 +44,30 @@ public record DFStructure(
 
         int paletteOffset = 0;
         for(LitematicaStructure.Region region : structure.regions()) {
+            for(BlockState state : region.palette()) {
+                paletteStr.add(
+                        state.name() + ";"
+                                + state.properties().entrySet().stream()
+                                .map(x -> x.getKey() + "=" + x.getValue())
+                                .collect(Collectors.joining(","))
+                );
+            }
 
+            for(Map.Entry<BlockPos, Integer> blocks : region.blockStateIndices().entrySet()) {
+                dataStr.add(
+                        blocks.getValue()
+                                + "," + (blocks.getKey().x() + region.position().x())
+                                + "," + (blocks.getKey().y() + region.position().y())
+                                + "," + (blocks.getKey().z() + region.position().z())
+                );
+            }
+
+            paletteOffset += region.palette().size();
         }
 
-        throw new RuntimeException("TODO");
+        return new DFStructure(
+                paletteStr.toStrings(),
+                dataStr.toStrings()
+        );
     }
 }

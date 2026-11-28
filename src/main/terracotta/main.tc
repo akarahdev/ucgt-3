@@ -1,5 +1,5 @@
 gameevent startup {
-    declare global port: num = 37430;
+    declare global port: num = 30513;
     declare global webUrl: str = "http://bigcircl.akarah.net";
 
     global plotReady: num = 0;
