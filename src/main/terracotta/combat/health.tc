@@ -14,6 +14,10 @@ function playerRegen() {
     }
 }
 
+playerevent entityDamagePlayer {
+    event.setDamage(damagerEntity.getTag("attack_damage") as num);
+}
+
 playerevent damagePlayer {
     event.cancel();
     event.setDamage(0);
@@ -24,5 +28,6 @@ playerevent takeDamage {
     event.setDamage(0.01);
     if(playerGetHealth(victim.uuid) < 0) {
         victim.teleport(spawnLoc);
+        playerSetHealth(victim.uuid, 100000);
     }
 }

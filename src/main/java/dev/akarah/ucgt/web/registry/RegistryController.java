@@ -8,7 +8,6 @@ import java.util.Map;
 @RequestMapping("/v1/registry")
 public class RegistryController {
     private final RegistryResource registries;
-    private static int PAGE_SIZE = 10;
 
     public RegistryController(RegistryResource registries) {
         this.registries = registries;

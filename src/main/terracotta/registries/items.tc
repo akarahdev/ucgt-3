@@ -24,6 +24,7 @@ function buildItemFromType(id: str): item {
     i = i.setTag("type", itemType["type"]);
     i = i.setHiddenComponents("minecraft:attribute_modifiers", mode = "Hide");
     i = i.setLore([]);
+    i = i.setBreakability(breakability = "Unbreakable");
 
     for(line statKey, line statVal of itemType["stats"]) {
         line statName = statKey.replace("_", " ").setCase(case = "Proper Case");

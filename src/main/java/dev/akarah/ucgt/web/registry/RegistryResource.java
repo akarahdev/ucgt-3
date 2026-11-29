@@ -14,9 +14,12 @@ import tools.jackson.databind.json.JsonMapper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 @Component
 public class RegistryResource {
@@ -62,21 +65,27 @@ public class RegistryResource {
         try {
             Map<String, T> out = new HashMap<>();
 
-            String leadingDir = registry + "/";
-            Resource[] resources = resolver.getResources("classpath:" + leadingDir + "**/*.*");
 
-            for (Resource r : resources) {
-                if (!r.isReadable()) continue;
 
-                String url = r.getURL().toString();
-                String relative = url.substring(url.lastIndexOf(leadingDir) + leadingDir.length());
+            String leadingDir = "./src/main/resources/" + registry + "/";
 
-                try (InputStream in = r.getInputStream()) {
-                    String inputData = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-                    T data = mapper.readValue(inputData, clazz);
-                    out.put(relative.replace(".json", ""), data);
-                }
+            try(Stream<Path> stream = Files.walk(Path.of(leadingDir))) {
+                stream.filter(Files::isRegularFile)
+                        .forEach(path -> {
+                            try (InputStream in = Files.newInputStream(path)) {
+                                String inputData = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+                                T data = mapper.readValue(inputData, clazz);
+                                out.put(
+                                        path.toString().replace(leadingDir, "").replace(".json", ""),
+                                        data
+                                );
+                            } catch (IOException e) {
+                                throw new RuntimeException(e);
+                            }
+                        });
             }
+
+            System.out.println(out.keySet());
 
             return new MappedRegistry<>(out);
         } catch (IOException e) {

@@ -27,6 +27,9 @@ function spawnMobFromType(id: str, position: loc): str {
     selectedEntity.setTag("health", hp);
     selectedEntity.setCustomName(s"<red>%var(hp)❤");
 
+
+    selectedEntity.setTag("attack_damage", mobType["stats"]["attack_damage"]);
+
     select reset();
 
     return uuid;

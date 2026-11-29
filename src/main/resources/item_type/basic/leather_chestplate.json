@@ -1,7 +1,7 @@
 {
   "name": "Leather Chestplate",
   "type": "chestplate",
-  "model": "minecraft:leather_tunic",
+  "model": "minecraft:leather_chestplate",
   "stats": {
     "max_health": 5
   }

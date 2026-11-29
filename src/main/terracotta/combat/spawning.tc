@@ -11,8 +11,9 @@ function trySpawnMobs() {
                 continue;
             }
 
+            line count = 0;
             select entitiesByCondition(entity.hasTag("origin", tag));
-            line count = game.selectionSize;
+            count = game.selectionSize;
             select reset();
 
             if(count == 0) {
