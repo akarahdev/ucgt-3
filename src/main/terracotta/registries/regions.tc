@@ -22,7 +22,7 @@ function getRegion(id: str): {
 }
 
 function transportMenu(): dialog {
-    line d = dialog.create("transport", s"h", type = "Multi Action", canClose = "False");
+    line d = dialog.create("transport", s"What region do you want to go to?", type = "Multi Action", canClose = "False");
 
     d.setColumnCount(1);
 

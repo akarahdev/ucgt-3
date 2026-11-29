@@ -100,16 +100,22 @@ function clickBannerDialog() {
         }
         if(event.clickedButtonId == "roll") {
             line openBanner = getBanner(global "%uuid openBanner" as str);
-            if(playerGetCoins(player.uuid) > openBanner["cost"]) {
+            if(playerGetCoins(player.uuid) >= openBanner["cost"]) {
                 playerSetCoins(player.uuid, playerGetCoins(player.uuid) - openBanner["cost"]);
 
                 line items = executeRoll(player.uuid, global "%uuid openBanner" as str, 1);
-                print(items);
+
+                player.sendMessage(s"<gray>You got:");
+                for(line itemId of items) {
+                    line name = getItemType(itemId)["name"];
+                    player.sendMessage(txt.parseExpression("<dark_gray>- <white>" + name));
+                }
 
                 player.closeInventory();
                 player.teleport(global "%uuid oldLocation" as loc);
                 player.setToAdventureMode();
                 var.purgeMatching("%uuid oldLocation", matchRequirement = "Entire name");
+
             } else {
                 player.sendMessage(s"<red>Error: <gray>You can't afford that!");
             }

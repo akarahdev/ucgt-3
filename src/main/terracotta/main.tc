@@ -78,6 +78,25 @@ process virtualJoin() {
     if(boots != "") {
         player.setItemInSlot(buildItemFromType(boots), 37);
     }
+
+    line introDialog = dialog.create("tutorial", s"<green>Tutorial", type = "Notice", canClose = "True");
+
+
+
+    line items: list[txt] = [
+        s"",
+        s"<gray>Welcome to <red>UCGT III<gray>!",
+        s"",
+        s"<gray>The <red>red tent <gray>has a <red>chest <gray>containing your items.",
+        s"<gray>The <blue>blue tent <gray>has <green>banners <gray>that let you roll for items.",
+        s"<gray>Go to the <red>door <gray>at the end of the path to <red>fight mobs <gray>for <yellow>coins<gray>.",
+        s""
+    ];
+    for(line entry of items) {
+        introDialog.addBodyText(entry);
+    }
+
+    player.openDialog(introDialog);
 }
 
 process gameLoop {
@@ -154,6 +173,7 @@ playerevent leftClick {
 }
 
 playerevent rightClick {
+    event.cancel();
     if(player.mainHandItem.hasTag("type", "bow") && player.itemIsNotOnCooldown(player.mainHandItem)) {
         player.setItemCooldown(player.mainHandItem, 10);
         attackShoot();
