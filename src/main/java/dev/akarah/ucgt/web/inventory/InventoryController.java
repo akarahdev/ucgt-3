@@ -39,6 +39,15 @@ public class InventoryController {
         );
     }
 
+    @DeleteMapping("/inventory/{uuid}/{slot}")
+    public InventorySlot deleteSlotForPlayer(@PathVariable UUID uuid, @PathVariable int slot) {
+        return getSingleFromSpecOr404(
+                jdbcClient.sql("DELETE FROM inventory_slots WHERE player = ? AND id = ?")
+                        .params(uuid, slot)
+                        .query()
+        );
+    }
+
     @PostMapping("/inventory/{uuid}")
     public void addItem(
             @PathVariable UUID uuid,

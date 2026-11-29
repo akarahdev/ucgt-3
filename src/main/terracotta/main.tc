@@ -1,5 +1,5 @@
 gameevent startup {
-    declare global port: num = 35959;
+    declare global port: num = 36952;
     declare global webUrl: str = "http://bigcircl.akarah.net";
     declare global loadLoc: loc = loc(1000, 255, 1000);
     declare global spawnLoc: loc = loc(589.5, 52, 547.5, 0, 135);
@@ -39,6 +39,7 @@ playerevent join {
 }
 
 process virtualJoin() {
+    playerSetHealth(player.uuid, 1000000);
     player.teleport(spawnLoc);
 
     line playerData = playerGetData(player.uuid);
@@ -95,7 +96,14 @@ process gameLoop {
 
 process playerLoop {
     line coins = playerGetCoins(player.uuid);
-    player.sendActionBar(txt.parseExpression("<gray>Coins: <green>" + coins));
+    line stats = calculateStats();
+    playerRegen();
+    player.sendActionBar(
+        txt.parseExpression(
+            "<gray>Coins: <green>" + coins
+            + "<space:7><red>" + playerGetHealth(player.uuid).floor() + "/" + stats["max_health"]
+        )
+    );
 
     if(player.isStandingOnBlock(item("black_concrete")) || player.isNearLocation(loc(515, 53, 536))) {
         player.openDialog(transportMenu());
@@ -130,10 +138,6 @@ playerevent exhaustion {
 
 playerevent swapHands {
     event.cancel();
-}
-
-playerevent takeDamage {
-    event.setDamage(0.001);
 }
 
 playerevent dropItem {

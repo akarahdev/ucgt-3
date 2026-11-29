@@ -1,6 +1,6 @@
 {
   "name": "Basic Weapons Factory",
-  "cost": 100,
+  "cost": 20,
   "camera": {
     "x": 9.5,
     "y": 53.0,
@@ -9,7 +9,11 @@
     "yaw": -90
   },
   "weights": {
-    "wooden_sword": 5,
-    "wooden_bow": 5
+    "basic/leather_boots": 5,
+    "basic/leather_leggings": 5,
+    "basic/leather_chestplate": 5,
+    "basic/leather_helmet": 5,
+    "basic/leather_sword": 5,
+    "basic/wooden_bow": 5
   }
 }

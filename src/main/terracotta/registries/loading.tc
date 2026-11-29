@@ -10,6 +10,8 @@ function registriesInit() {
         "banner": "Banner"
     };
 
+    enqueueRequestBlocking("GET", "/v1/registry/reload", {});
+
     for(line registryId, line registryName of registries) {
         allPlayers.teleport(loc(10, 50, 10));
         allPlayers.givePotionEffect(pot("blindness", 100, 100), particles = "None");

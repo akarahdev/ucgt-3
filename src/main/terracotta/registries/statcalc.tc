@@ -7,7 +7,7 @@ function calculateStats(): dict[num] {
         player.mainHandItem,
         player.offHandItem
     ];
-    items.append(player.armorItems);
+    items.appendList(player.armorItems);
 
     for(line i of items) {
         line id = i.getTag("id") as str;

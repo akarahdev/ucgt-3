@@ -1,0 +1,28 @@
+function playerSetHealth(uuid: str, health: num) {
+    global "%var(uuid) health" = health;
+}
+
+function playerGetHealth(uuid: str): num {
+    return global "%var(uuid) health" as num;
+}
+
+function playerRegen() {
+    line stats = calculateStats();
+    playerSetHealth(player.uuid, playerGetHealth(player.uuid) + (stats["max_health"] / (100 * 20)));
+    if(playerGetHealth(player.uuid) > stats["max_health"]) {
+        playerSetHealth(player.uuid, stats["max_health"]);
+    }
+}
+
+playerevent damagePlayer {
+    event.cancel();
+    event.setDamage(0);
+}
+
+playerevent takeDamage {
+    playerSetHealth(victim.uuid, playerGetHealth(victim.uuid) - event.damage);
+    event.setDamage(0.01);
+    if(playerGetHealth(victim.uuid) < 0) {
+        victim.teleport(spawnLoc);
+    }
+}

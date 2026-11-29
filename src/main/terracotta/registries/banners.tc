@@ -60,6 +60,8 @@ function openBanner(id: str) {
         );
     }
 
+    menu.addBodyText(txt.parseExpression("<gray>Roll Cost: <green>" + bannerType["cost"] + " Coins"));
+
     menu.addButton(s"←", "left", 20);
     menu.addButton(s"<red>Exit", "exit", 80);
     menu.addButton(s"<yellow>Roll", "roll", 80);

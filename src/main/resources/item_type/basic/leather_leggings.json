@@ -1,0 +1,8 @@
+{
+  "name": "Leather Leggings",
+  "type": "leggings",
+  "model": "minecraft:leather_pants",
+  "stats": {
+    "max_health": 5
+  }
+}

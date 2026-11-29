@@ -1,26 +1,55 @@
-function storageMenu(): {__inv: any} {
+function storageMenu(page: num = 0): {__inv: any} {
     line inventory = inventoryCreate(6);
 
     line items = storageGet(player.uuid);
 
     line slot = 0;
+    line idx = 0;
     for(line i of items) {
-        slot += 1;
-        line instance = buildItemFromType(i["item"]);
-        instance = instance.setTag("storage.store_to_slot", i["id"]);
-        inventorySetSlot(inventory, slot, instance);
+        idx += 1;
+        if(idx >= (page * 45) && idx <= (page * 45 + 45)) {
+            slot += 1;
+            line instance = buildItemFromType(i["item"]);
+            instance = instance.setTag("storage.store_to_slot", i["id"]);
+            inventorySetSlot(inventory, slot, instance);
+        }
     }
+
+    if(page >= 1) {
+        line larrow = item("arrow");
+        larrow = larrow.setName(s"Prev. Page");
+        larrow = larrow.setTag("storage_page", page - 1);
+        inventorySetSlot(inventory, 46, larrow);
+    }
+
+    line rarrow = item("arrow");
+    rarrow = rarrow.setName(s"Next Page");
+    rarrow = rarrow.setTag("storage_page", page + 1);
+    inventorySetSlot(inventory, 54, rarrow);
 
     return inventory;
 }
 
-function openStorageMenu() {
-    inventoryOpen(storageMenu());
+function openStorageMenu(page: num = 0) {
+    inventoryOpen(storageMenu(page));
 }
 
 function storageMenuClick() {
+    if(event.item.hasTag("storage_page")) {
+        line page = event.item.getTag("storage_page") as num;
+        openStorageMenu(page);
+    }
+
     if(event.item.hasTag("storage.store_to_slot")) {
         line target = event.item.getTag("storage.store_to_slot") as num;
+
+        if(event.inventoryClickType == "drop") {
+            storageDelete(player.uuid, target);
+            openStorageMenu();
+            return;
+
+        }
+
         line targetId = event.item.getTag("id") as str;
 
         if(event.item.hasTag("type", "sword")) {

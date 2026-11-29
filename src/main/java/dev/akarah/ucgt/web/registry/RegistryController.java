@@ -14,6 +14,11 @@ public class RegistryController {
         this.registries = registries;
     }
 
+    @GetMapping("/reload")
+    public void reload() {
+        registries.reload();
+    }
+
     @GetMapping("/count/{registry}")
     public int count(@PathVariable String registry) {
         return registries.allRegistries.getOrThrow(registry).size();

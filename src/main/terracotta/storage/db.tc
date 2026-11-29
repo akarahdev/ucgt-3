@@ -11,6 +11,10 @@ function storageAdd(uuid: str, id: str) {
     enqueueRequestAndForget("POST", "/v1/storage/inventory/" + uuid + "?item=" + id, {});
 }
 
+function storageDelete(uuid: str, slot: num) {
+    enqueueRequestBlocking("DELETE", "/v1/storage/inventory/" + uuid + "/" + slot, {});
+}
+
 function storageSetSword(uuid: str, itemRef: num) {
     setSlot(uuid, itemRef, "sword");
 }

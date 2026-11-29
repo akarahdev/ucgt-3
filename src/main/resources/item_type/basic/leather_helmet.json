@@ -1,0 +1,8 @@
+{
+  "name": "Leather Helmet",
+  "type": "helmet",
+  "model": "minecraft:leather_helmet",
+  "stats": {
+    "max_health": 5
+  }
+}

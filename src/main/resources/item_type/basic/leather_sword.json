@@ -1,0 +1,8 @@
+{
+  "name": "Leather-Handled Wooden Sword",
+  "type": "sword",
+  "model": "minecraft:wooden_sword",
+  "stats": {
+    "attack_damage": 20
+  }
+}

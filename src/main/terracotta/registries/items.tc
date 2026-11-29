@@ -17,12 +17,11 @@ function getItemType(id: str): {
 function buildItemFromType(id: str): item {
     line itemType = getItemType(id);
 
-    line i = item(itemType["model"]);
+    line i = item(itemType["model"].replace("minecraft:", ""));
     i = i.addAttribute(0, attr = "Armor");
     i = i.setName(txt.parseExpression("<white>" + itemType["name"]));
     i = i.setTag("id", id);
     i = i.setTag("type", itemType["type"]);
-    i = i.setModel(itemType["model"]);
     i = i.setHiddenComponents("minecraft:attribute_modifiers", mode = "Hide");
     i = i.setLore([]);
 

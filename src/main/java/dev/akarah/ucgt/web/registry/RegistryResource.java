@@ -20,10 +20,10 @@ import java.util.Map;
 
 @Component
 public class RegistryResource {
-    public Registry<ItemType> itemTypes = loadFromClasspath(ItemType.class, "item_type");
-    public Registry<MobType> mobTypes = loadFromClasspath(MobType.class, "mob_type");
-    public Registry<Banner> banners = loadFromClasspath(Banner.class, "banner");
-    public Registry<Region> regions = loadFromClasspath(Region.class, "region");
+    public Registry<ItemType> itemTypes;
+    public Registry<MobType> mobTypes;
+    public Registry<Banner> banners;
+    public Registry<Region> regions;
 
     public Registry<Registry<?>> allRegistries = new Registry<Registry<?>>() {
         @Override
@@ -46,6 +46,17 @@ public class RegistryResource {
 
     private static final ResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
     private static final JsonMapper mapper = new JsonMapper();
+
+    public void reload() {
+        this.itemTypes = loadFromClasspath(ItemType.class, "item_type");
+        this.mobTypes = loadFromClasspath(MobType.class, "mob_type");
+        this.banners = loadFromClasspath(Banner.class, "banner");
+        this.regions = loadFromClasspath(Region.class, "region");
+    }
+
+    public RegistryResource() {
+        this.reload();
+    }
 
     private static <T> MappedRegistry<T> loadFromClasspath(Class<T> clazz, String registry) {
         try {
