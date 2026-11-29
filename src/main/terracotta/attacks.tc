@@ -47,8 +47,20 @@ function attackShoot() {
     line stats = calculateStats();
 
     line pos = player.eyeLocation;
-    line dy = 0;
 
+    line c1 = pos.yaw - 45;
+    line c2 = pos.yaw + 45;
+    line step = 90 / (stats["arrow_count"] + 1);
+
+    line yaw = c1;
+    repeat(stats["arrow_count"]) {
+         yaw += step;
+         start projectile(pos.setCoordinate(yaw, coord = "Yaw"), stats["attack_damage"]);
+    }
+}
+
+process projectile(pos: loc, damage: num) {
+    line dy = 0;
     for(line idx of range(1, 1000)) {
         pos = pos.shiftOnVector(pos.getDirection() * 0.2);
         if(idx % 2 == 0) {
@@ -64,7 +76,7 @@ function attackShoot() {
         filter byCondition(entity.isHitboxNearLocation(pos, 0.5));
         if(game.selectionSize >= 1) {
             selectedEntity.setInvulnerabilityTicks(0);
-            selectedEntity.damage(stats["attack_damage"], player.uuid);
+            selectedEntity.damage(damage, player.uuid);
             break;
         }
         select reset();

@@ -1,0 +1,9 @@
+{
+  "name": "Saharan Chestplate",
+  "type": "chestplate",
+  "model": "minecraft:golden_chestplate",
+  "stats": {
+    "max_health": 20,
+    "attack_damage": 2
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Sundried Helmet",
+  "type": "helmet",
+  "model": "minecraft:golden_helmet",
+  "stats": {
+    "max_health": 20
+  }
+}

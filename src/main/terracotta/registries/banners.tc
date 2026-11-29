@@ -75,7 +75,8 @@ function openBanner(id: str) {
 function clickBannerDialog() {
     line banners: list[str] = [
         "basic",
-        "grasslands"
+        "grasslands",
+        "oasis"
     ];
     if(event.clickedDialogId == "banner") {
         if(event.clickedButtonId == "left") {

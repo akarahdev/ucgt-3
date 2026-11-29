@@ -1,0 +1,10 @@
+{
+  "name": "Sea-Glass Bow",
+  "type": "bow",
+  "model": "minecraft:bow",
+  "stats": {
+    "attack_damage": 10,
+    "attack_speed": 60,
+    "arrow_count": 2
+  }
+}

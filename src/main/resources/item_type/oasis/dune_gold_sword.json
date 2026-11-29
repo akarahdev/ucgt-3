@@ -1,0 +1,9 @@
+{
+  "name": "Dune Gold Sword",
+  "type": "sword",
+  "model": "minecraft:golden_sword",
+  "stats": {
+    "attack_damage": 40,
+    "attack_speed": 20
+  }
+}

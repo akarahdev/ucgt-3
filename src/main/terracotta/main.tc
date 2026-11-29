@@ -1,5 +1,5 @@
 gameevent startup {
-    declare global port: num = 36952;
+    declare global port: num = 37999;
     declare global webUrl: str = "http://bigcircl.akarah.net";
     declare global loadLoc: loc = loc(1000, 255, 1000);
     declare global spawnLoc: loc = loc(589.5, 52, 547.5, 0, 135);
@@ -165,7 +165,8 @@ playerevent dropItem {
 
 playerevent leftClick {
     if(player.mainHandItem.hasTag("type", "sword") && player.itemIsNotOnCooldown(player.mainHandItem)) {
-        player.setItemCooldown(player.mainHandItem, 10);
+        line stats = calculateStats();
+        player.setItemCooldown(player.mainHandItem, 10 - (stats["attack_speed"] / 20));
         attackMelee();
         event.cancel();
         endthread;
@@ -175,7 +176,8 @@ playerevent leftClick {
 playerevent rightClick {
     event.cancel();
     if(player.mainHandItem.hasTag("type", "bow") && player.itemIsNotOnCooldown(player.mainHandItem)) {
-        player.setItemCooldown(player.mainHandItem, 10);
+        line stats = calculateStats();
+        player.setItemCooldown(player.mainHandItem, 10 - (stats["attack_speed"] / 20));
         attackShoot();
         event.cancel();
         endthread;

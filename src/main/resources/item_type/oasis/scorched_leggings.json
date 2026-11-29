@@ -1,0 +1,9 @@
+{
+  "name": "Scorched Leggings",
+  "type": "leggings",
+  "model": "minecraft:golden_leggings",
+  "stats": {
+    "max_health": 20,
+    "attack_damage": 2
+  }
+}

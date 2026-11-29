@@ -1,6 +1,7 @@
 function calculateStats(): dict[num] {
     line stats: dict[num] = {
-        "max_health": 100
+        "max_health": 100,
+        "arrow_count": 1
     };
 
     line items: list[item] = [

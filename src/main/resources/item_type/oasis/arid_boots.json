@@ -1,0 +1,8 @@
+{
+  "name": "Arid Boots",
+  "type": "boots",
+  "model": "minecraft:golden_boots",
+  "stats": {
+    "max_health": 20
+  }
+}

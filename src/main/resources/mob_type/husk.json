@@ -1,0 +1,9 @@
+{
+  "name": "Husk",
+  "type": "husk",
+  "reward": 30,
+  "stats": {
+    "attack_damage": 40,
+    "max_health": 300
+  }
+}

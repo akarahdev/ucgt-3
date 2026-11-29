@@ -1,4 +1,5 @@
 function mapbuild() {
     place("lobby", loc(500, 50, 500));
     place("grasslands", loc(500, 50, 700));
+    place("oasis", loc(500, 50, 300));
 }

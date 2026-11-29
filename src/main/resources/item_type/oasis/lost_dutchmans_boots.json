@@ -1,0 +1,9 @@
+{
+  "name": "Lost Dutchman's Boots",
+  "type": "boots",
+  "model": "minecraft:leather_boots",
+  "stats": {
+    "max_health": 35,
+    "attack_speed": 20
+  }
+}

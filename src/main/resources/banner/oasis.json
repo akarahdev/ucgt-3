@@ -1,0 +1,21 @@
+{
+  "name": "Oasis Factory",
+  "cost": 200,
+  "camera": {
+    "x": 9.5,
+    "y": 53.0,
+    "z": 32.5,
+    "pitch": 30,
+    "yaw": -90
+  },
+  "weights": {
+    "oasis/sundried_helmet": 5,
+    "oasis/saharan_chestplate": 5,
+    "oasis/scorched_leggings": 5,
+    "oasis/arid_boots": 5,
+    "oasis/dune_gold_sword": 4,
+    "oasis/sea_glass_bow": 4,
+    "oasis/parched_trident": 3,
+    "oasis/lost_dutchmans_boots": 3
+  }
+}
